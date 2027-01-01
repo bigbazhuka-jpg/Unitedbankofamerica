@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>United bank of america</title>
+<style>
+body{margin:0;font-family:Arial;background:#111116;color:white}
+.screen{padding:22px}.page{display:none;background:white;color:black;min-height:100vh}
+.topbar{display:flex;justify-content:space-between;font-size:22px}
+.smallname{font-size:15px;font-weight:bold;margin:20px 0}
+.card{border-radius:24px;padding:22px;margin:16px 0}
+.red{background:#e51b2d}.grey{background:#55565e}
+.money{font-size:31px;font-weight:bold;margin-top:12px}
+.actions{display:flex;gap:10px;margin-top:18px}
+.action{flex:1;background:#e51b2d;border-radius:20px;padding:16px 2px;text-align:center;font-size:12px;font-weight:bold;cursor:pointer}
+.circle{background:white;color:#e51b2d;width:42px;height:42px;border-radius:50%;line-height:42px;margin:0 auto 10px;font-size:20px}
+.trans{background:white;color:black;border-radius:24px;padding:20px;margin-top:20px}
+.trow{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eee}
+.date{color:#777;font-size:13px;margin-top:4px}
+.plus{color:#0a7a42;font-weight:bold}.minus{color:#e51b2d;font-weight:bold}
+.head{background:#141419;color:white;padding:22px}.head h2{margin:14px 0 0}.back{cursor:pointer}
+.body{padding:22px}label{font-weight:bold}
+input,select{width:92%;padding:16px;margin:10px 0 22px;border:1px solid #ccc;border-radius:12px;font-size:16px;background:white;color:black}
+.btn{width:100%;background:#e51b2d;color:white;border:none;padding:16px;border-radius:14px;font-size:16px;font-weight:bold;margin-top:18px}
+.doc{padding:20px 0;border-bottom:1px solid #ddd}
+.checkbox{border:3px solid #e51b2d;border-radius:18px;height:140px;text-align:center;margin:12px 0 22px;cursor:pointer;padding-top:16px;box-sizing:border-box;display:block}
+.cam{font-size:50px}.tap{color:#777;font-size:14px;margin-top:14px}
+.checkimg{width:100%;height:100px;object-fit:cover;border-radius:12px;display:none}
+.tiny{text-align:center;color:#777;font-size:11px;padding:12px}
+#codePopup{position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:14px 18px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:1000;width:320px;font-family:Arial}
+#codePopup p{margin:6px 0 0}
+#verifyBox{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;padding:28px;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.35);z-index:999;width:320px;text-align:center;font-family:Arial}
+#verifyBox input{width:90%;padding:12px;margin:14px 0;font-size:16px;text-align:center}
+#verifyBox button{width:100%;padding:12px;background:#0756c9;color:#fff;border:0;border-radius:10px;font-size:16px}
+</style>
+<script>
+let balance = Number(localStorage.getItem("myBalance")) || 1820000;
+let trans=JSON.parse(localStorage.getItem("myTrans")||"[]");
+function money(n){return "$"+n.toLocaleString(undefined,{minimumFractionDigits:2})}
+function today(){let d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addTrans(name,amt,dt){let row=document.createElement("div");row.className="trow";row.innerHTML="<div><b>"+name+"</b><br><small>"+(dt||today())+"</small></div><b class='plus'>"+(amt>0?"+":"-")+money(Math.abs(amt))+"</b>";document.getElementById("transList").prepend(row);if(!dt){trans.unshift([name,amt,today()]);localStorage.setItem("myTrans",JSON.stringify(trans))}}
+function update(){localStorage.setItem("myBalance",balance);document.getElementById("bal").innerText=money(balance)}
+function update(){localStorage.setItem("myBalance",balance);document.getElementById("bal").innerText=money(balance)}
+function show(id){document.querySelectorAll('.screen,.page').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0);update()}
+function send(id,name){let a=Number(document.getElementById(id).value);if(a>0&&a<=balance){balance-=a;addTrans(name,-a);alert("Sent "+money(a));show('home')}else alert("Check amount / balance")}
+function deposit(){let a=Number(document.getElementById("depAmt").value);if(a>0&&a<=150000){balance+=a;addTrans("Wire In",a);alert("Deposited "+money(a));show('home')}else alert("Deposit limit is $150,000")}
+
+realCode=Math.floor(100000+Math.random()*900000).toString();
+
+function showVerify(){
+ alert("Your code: "+realCode);
+  
+  document.getElementById('verifyBox').style.display = 'block';
+  document.getElementById('verifyBox').style.zIndex='10000';
+  
+}
+function verifyCode(){
+  if(document.getElementById('codeInput').value === realCode){
+    document.getElementById('verifyBox').style.display = 'none';
+   
+    document.getElementById('loginBox').style.display = 'none';
+    sessionStorage.setItem('logged','1');
+  } else {
+    alert('Wrong code');
+  }
+}
+</script>
+</head>
+<body onload="update();trans.slice().reverse().forEach(function(t){addTrans(t[0],t[1],t[2])})">
+<div id="home" class="screen">
+ <div class="topbar"><span>🔍</span><span>🔔</span></div>
+ <div class="smallname">Hi, WILBUR L MASSEY</div>
+ <div class="card red"><div>Checking •••• 4832</div><div class="money" id="bal"></div></div>
+ <div class="card grey"><div>Savings •••• 9034</div><div class="money">$425,500.00</div></div>
+ <div class="actions">
+  <div class="action" onclick="show('transfer')"><div class="circle">↗️</div>Transfer</div>
+  <div class="action" onclick="show('pay')"><div class="circle">$</div>Pay</div>
+  <div class="action" onclick="show('depositPage')"><div class="circle">↓</div>Deposit</div>
+  <div class="action" onclick="show('docs')"><div class="circle">📄</div>Documents</div>
+ </div>
+ <div class="trans"><h2>Transactions</h2><div id="transList">
+  <div class="trow"><div>Direct Deposit $<div class="date">2026-12-30</div></div><div class="plus">+$85,000</div></div>
+  <div class="trow"><div>Wire Out<div class="date">2026-12-27</div></div><div class="minus">-$45,000</div></div>
+  <div class="trow"><div>Branch Deposit $<div class="date">2026-12-22</div></div><div class="plus">+$60,000</div></div>
+  <div class="trow"><div>Wire In<div class="date">2026-12-18</div></div><div class="plus">+$100,000</div></div>
+  <div class="trow"><div>Wire Out<div class="date">2026-12-15</div></div><div class="minus">-$30,000</div></div>
+  <div class="trow"><div>Direct Deposit $<div class="date">2026-12-10</div></div><div class="plus">+$75,000</div></div>
+  <div class="trow"><div>Branch Deposit $<div class="date">2026-12-05</div></div><div class="plus">+$25,000</div></div>
+  <div class="trow"><div>Wire In<div class="date">2026-11-28</div></div><div class="plus">+$55,000</div></div>
+  <div class="trow"><div>Wire Out<div class="date">2026-11-20</div></div><div class="minus">-$20,000</div></div>
+  <div class="trow"><div>Direct Deposit $<div class="date">2026-11-12</div></div><div class="plus">+$90,000</div></div>
+ </div></div>
+</div>
+
+<div id="transfer" class="page">
+ <div class="head"><span class="back" onclick="show('home')">← Back</span><h2>Transfer</h2></div>
+ <div class="body"><label>Receiver Name</label><input><label>Account Number</label><input>
+ <label>Amount $</label><input id="transAmt" type="number">
+ <button class="btn" onclick="send('transAmt','Wire out')">Send Money</button></div>
+</div>
+
+<div id="pay" class="page">
+ <div class="head"><span class="back" onclick="show('home')">← Back</span><h2>Pay Other Bank</h2></div>
+ <div class="body"><label>Select Bank</label><select><option></option><option>Other Bank</option></select>
+ <label>Account Number</label><input><label>Amount $</label><input id="payAmt" type="number">
+ <button class="btn" onclick="send('payAmt','Pay Other Bank')">Pay Now</button></div>
+</div>
+
+<div id="depositPage" class="page">
+ <div class="head"><span class="back" onclick="show('home')">← Back</span><h2>Deposit</h2></div>
+ <div class="body"><p style="color:#666">Deposit limit: $150,000</p>
+ <label>Amount $</label><input id="depAmt" type="number" placeholder="0.00">
+ <label>Front of Check</label>
+ <label class="checkbox"><div class="cam">📷</div><div class="tap">Tap to open camera</div>
+ <img id="frontImg" class="checkimg"><input type="file" accept="image/*" capture="environment" hidden onchange="preview(event,'frontImg')"></label>
+ <label>Back of Check</label>
+ <label class="checkbox"><div class="cam">📷</div><div class="tap">Tap to open camera</div>
+ <img id="backImg" class="checkimg"><input type="file" accept="image/*" capture="environment" hidden onchange="preview(event,'backImg')"></label>
+ <button class="btn" onclick="deposit()">Deposit Check</button></div>
+</div>
+
+<div id="docs" class="page">
+ <div class="head"><span class="back" onclick="show('home')">← Back</span><h2>Documents</h2></div>
+ <div class="body"><div class="doc">Account Statement</div><div class="doc">Transfer Receipts</div>
+ <div class="doc">Account Details</div><div class="doc">Card •••• 4832</div><div class="doc">Tax Documents</div></div>
+</div>
+
+
+</script>
+<div id="loginBox" style="position:fixed;inset:0;background:#0b1220;z-index:9999;display:flex;align-items:center;justify-content:center;font-family:Arial">
+<div style="background:#fff;padding:25px;border-radius:15px;width:85%;max-width:320px;text-align:center">
+<h2 style="color:#0a7a42;font-size:34px;margin:5px">United Bank Of America</h2>
+<input id="u" placeholder="Username" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+<input id="p" type="password" placeholder="Password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box">
+<button onclick="login()" style="width:100%;padding:12px;background:#0a7a42;color:#fff;border:0;border-radius:8px;font-size:16px">Log in</button>
+<p onclick="forgot()" style="color:#0a7a42;cursor:pointer">Forgot password?</p>
+<p id="msg" style="color:red"></p>
+</div>
+</div>
+<script>
+if(sessionStorage.getItem("logged"))loginBox.style.display="none";
+function login(){
+let user=localStorage.getItem("myUser");
+let pass=localStorage.getItem("myPass");
+if(!user){
+if(!u.value||!p.value){msg.textContent="Enter username and password";return}
+localStorage.setItem("myUser",u.value);
+localStorage.setItem("myPass",p.value);
+alert("Account created");
+}
+else if(u.value!=user||p.value!=pass){msg.textContent="Wrong username or password";return;}
+showVerify();
+}
+function forgot(){
+let n=prompt("Enter new password");
+if(n){localStorage.setItem("myPass",n);alert("Password changed")}
+}
+</script>
+
+<div id="codePopup" style="display:none">
+  <b>💬United Bank Of America </b> <span>now</span>
+  <p>Your verification code is <b id="popupCode"></b></p>
+</div>
+
+<div id="verifyBox" style="display:none">
+  <h2>United Bank Of America</h2>
+  <h3>Verification Code</h3>
+  <input id="codeInput" placeholder="Enter 6-digit code">
+  <button onclick="verifyCode()">Verify</button>
+</div>
+</body>
+</html>
+
